@@ -1,59 +1,36 @@
-!.gitignore
-!.gitattributes
-!*.dist
-lost+found/
-__pycache__
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-parts/
-sdist/
-var/
-logs/
-app.log
-*.egg-info/
-.installed.cfg
-*.egg
-*.manifest
-*.spec
-pip-log.txt
-pip-delete-this-directory.txt
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*,cover
-.hypothesis/
-venv/
-.python-version
-*.mo
-*.pot
-docs/_build/
-target/
-.ipynb_checkpoints
-bin/
-include/
-share/
-lib64/
-lib64
-pyvenv.cfg
-db/
+# ── Secrets ───────────────────────────────────────────────────────────────────
 .env
-!docker-compose.yaml
-!docs/build
-.coverage
-*.crt
-*.key
+
+# ── Rust build artifacts ──────────────────────────────────────────────────────
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# ── Synapse runtime data (bind-mounted, never commit) ────────────────────────
+# Keep the data/ and media_store/ directories (via .gitkeep) but ignore
+# everything Synapse generates at runtime.
+docker/*/data/homeserver.db
+docker/*/data/homeserver.db-shm
+docker/*/data/homeserver.db-wal
+docker/*/data/homeserver.runtime.yaml
+docker/*/data/homeserver.pid
+docker/*/data/*.signing.key
+docker/*/data/*.log.config
+docker/*/data/media_store/*
+!docker/*/data/media_store/.gitkeep
+!docker/*/data/.gitkeep
+
+# ── CLI session file (contains access token) ──────────────────────────────────
+# (stored in ~/.config/oasis/ — this is just a safeguard)
+oasis-cli.config.json
+session.json
+
+# ── Simulation output logs ────────────────────────────────────────────────────
+output.log
+*.log
+
+# ── OS / editor ───────────────────────────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+*.swp

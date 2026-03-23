@@ -1,0 +1,213 @@
+{
+  "$schema": "https://demp.dev/sim/data-format-0.1.0-draft.schema.json",
+  "profile": "https://demp.ch/spec/0.6.0",
+  "meta": {
+    "id": "oasis-scenario-zone-alert",
+    "name": "Zone Alert — SIS 1",
+    "description": "A test-level Zone Alert is triggered within Safety Zone Alpha on SIS 1. Entities Alice, Bob and Mallory are members of the zone. TestAgent sends the alert; AlertAgent observes it.",
+    "author": "OASIS",
+    "dateCreated": "2026-01-01T00:00:00Z",
+    "dateModified": "2026-01-01T00:00:00Z",
+    "keywords": ["zone", "test", "single-sis"]
+  },
+  "network": {
+    "type": "oasis.network",
+    "id": "net-oasis-local",
+    "name": "OASIS Local Network",
+    "scope": "lan",
+    "discovery": false
+  },
+  "nodes": [
+    {
+      "type": "oasis.sis",
+      "id": "sis-1",
+      "name": "SIS 1 (sis1.oasis.local)",
+      "state": {
+        "type": "oasis.sis.state",
+        "availability": true,
+        "connectivity": 100
+      },
+      "access": {
+        "type": "oasis.sis.hub",
+        "visibility": "private"
+      },
+      "directory": false,
+      "zones": [
+        {
+          "type": "oasis.sis.zone.physical",
+          "id": "zone-alpha",
+          "name": "Zone Alpha",
+          "state": {
+            "type": "oasis.sis.zone.state",
+            "mobility": "static"
+          }
+        }
+      ],
+      "entities": [
+        {
+          "type": "oasis.entity",
+          "id": "entity-alice",
+          "name": "Alice",
+          "role": { "type": "oasis.entity.role.individual" },
+          "capabilities": ["alert.acknowledge", "alert.respond"],
+          "state": {
+            "type": "oasis.entity.state",
+            "availability": true,
+            "trust": {
+              "certification": { "type": "oasis.certification", "status": "issued" },
+              "identity": { "type": "oasis.identity", "status": "tofu" }
+            }
+          }
+        },
+        {
+          "type": "oasis.entity",
+          "id": "entity-bob",
+          "name": "Bob",
+          "role": { "type": "oasis.entity.role.individual" },
+          "capabilities": ["alert.acknowledge", "alert.respond"],
+          "state": {
+            "type": "oasis.entity.state",
+            "availability": true,
+            "trust": {
+              "certification": { "type": "oasis.certification", "status": "issued" },
+              "identity": { "type": "oasis.identity", "status": "tofu" }
+            }
+          }
+        },
+        {
+          "type": "oasis.entity",
+          "id": "entity-mallory",
+          "name": "Mallory",
+          "role": { "type": "oasis.entity.role.individual" },
+          "capabilities": ["alert.acknowledge", "alert.respond"],
+          "state": {
+            "type": "oasis.entity.state",
+            "availability": true,
+            "trust": {
+              "certification": { "type": "oasis.certification", "status": "issued" },
+              "identity": { "type": "oasis.identity", "status": "tofu" }
+            }
+          }
+        },
+        {
+          "type": "oasis.entity",
+          "id": "entity-alertagent",
+          "name": "AlertAgent",
+          "role": { "type": "oasis.entity.role.agent" },
+          "capabilities": ["alert.create", "alert.acknowledge", "alert.respond", "cdm.vote"],
+          "state": {
+            "type": "oasis.entity.state",
+            "availability": true,
+            "trust": {
+              "certification": { "type": "oasis.certification", "status": "issued" },
+              "identity": { "type": "oasis.identity", "status": "explicit" }
+            }
+          }
+        },
+        {
+          "type": "oasis.entity",
+          "id": "entity-testagent",
+          "name": "TestAgent",
+          "role": { "type": "oasis.entity.role.agent" },
+          "capabilities": ["alert.create", "alert.acknowledge", "alert.respond", "cdm.vote"],
+          "state": {
+            "type": "oasis.entity.state",
+            "availability": true,
+            "trust": {
+              "certification": { "type": "oasis.certification", "status": "issued" },
+              "identity": { "type": "oasis.identity", "status": "explicit" }
+            }
+          }
+        }
+      ],
+      "devices": []
+    }
+  ],
+  "clusters": [],
+  "events": [
+    {
+      "id": "evt-001",
+      "time": "PT0S",
+      "type": "annotation",
+      "payload": {
+        "text": "Scenario start: Zone Alpha active on SIS 1 with three entities.",
+        "duration": "PT2S"
+      }
+    },
+    {
+      "id": "evt-002",
+      "time": "PT2S",
+      "type": "alert.zone",
+      "payload": {
+        "id": "alert-zone-001",
+        "propagation": "zone",
+        "node": { "type": "oasis.sis", "id": "sis-1" },
+        "zone": { "type": "oasis.sis.zone.physical", "id": "zone-alpha" },
+        "level": "test",
+        "status": "reported",
+        "name": "Test Zone Alert — Zone Alpha",
+        "description": "Test alert triggered by TestAgent. No real situation."
+      }
+    },
+    {
+      "id": "evt-003",
+      "time": "PT2S",
+      "type": "message",
+      "payload": {
+        "source": { "type": "oasis.entity", "id": "entity-testagent" },
+        "target": { "type": "oasis.sis", "id": "sis-1" },
+        "label": "alert.zone"
+      }
+    },
+    {
+      "id": "evt-004",
+      "time": "PT3S",
+      "type": "message",
+      "payload": {
+        "source": { "type": "oasis.sis", "id": "sis-1" },
+        "target": { "type": "oasis.entity", "id": "entity-alertagent" },
+        "label": "alert.zone"
+      }
+    },
+    {
+      "id": "evt-005",
+      "time": "PT3S",
+      "type": "entity.state",
+      "payload": {
+        "entity": { "type": "oasis.entity", "id": "entity-alice" },
+        "node": { "type": "oasis.sis", "id": "sis-1" },
+        "state": {
+          "type": "oasis.entity.state",
+          "availability": true
+        }
+      }
+    },
+    {
+      "id": "evt-006",
+      "time": "PT5S",
+      "type": "alert.update",
+      "payload": {
+        "alert": { "type": "oasis.alert", "id": "alert-zone-001" },
+        "status": "responding"
+      }
+    },
+    {
+      "id": "evt-007",
+      "time": "PT8S",
+      "type": "alert.update",
+      "payload": {
+        "alert": { "type": "oasis.alert", "id": "alert-zone-001" },
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "evt-008",
+      "time": "PT8S",
+      "type": "annotation",
+      "payload": {
+        "text": "Zone Alert resolved. Scenario complete.",
+        "source": { "type": "oasis.sis", "id": "sis-1" }
+      }
+    }
+  ]
+}

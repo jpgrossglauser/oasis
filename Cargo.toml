@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/oasis-types",
+    "crates/oasis-matrix",
+    "crates/oasis-cli",
+    "crates/oasis-sim",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+authors = ["OASIS Contributors"]
+license = "MIT"
+repository = "https://github.com/jpgrossglauser/oasis"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+anyhow = "1"
+thiserror = "1"
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+url = "2"

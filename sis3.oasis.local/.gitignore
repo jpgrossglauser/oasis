@@ -1,5 +1,0 @@
-*.signing.key
-*.key
-*.crt
-!dummy.crt
-!dummy.key

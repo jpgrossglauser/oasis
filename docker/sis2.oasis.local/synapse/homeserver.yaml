@@ -1,0 +1,84 @@
+# Synapse homeserver configuration for OASIS SIS 1
+# DEMP transport layer — sis2.oasis.local
+
+server_name: "sis2.oasis.local"
+pid_file: /data/homeserver.pid
+
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+
+database:
+  name: sqlite3
+  args:
+    database: /data/homeserver.db
+
+log_config: /data/sis2.oasis.local.log.config
+media_store_path: /data/media_store
+signing_key_path: /data/sis2.oasis.local.signing.key
+
+# Allow open registration — admin creates entities via the Admin API.
+enable_registration: true
+enable_registration_without_verification: true
+
+# Secret used by register_new_matrix_user to register accounts.
+registration_shared_secret: "97b52a71f4bd4fbc7ea7ed77b1cd8b5c7a02ccb1cf17d9722d8930d1e947cf34"
+
+# Required for the Synapse admin impersonation API (add-entity-to-zone flow).
+allow_guest_access: false
+
+# Suppress outbound federation to the public Matrix network.
+federation_domain_whitelist: []
+
+# Rate limiting — completely disabled for local simulation use.
+# This SIS is not exposed to the public internet.
+rc_message:
+  per_second: 9999999
+  burst_count: 9999999
+rc_registration:
+  per_second: 9999999
+  burst_count: 9999999
+rc_login:
+  address:
+    per_second: 9999999
+    burst_count: 9999999
+  account:
+    per_second: 9999999
+    burst_count: 9999999
+  failed_attempts:
+    per_second: 9999999
+    burst_count: 9999999
+rc_admin_redaction:
+  per_second: 9999999
+  burst_count: 9999999
+rc_joins:
+  local:
+    per_second: 9999999
+    burst_count: 9999999
+  remote:
+    per_second: 9999999
+    burst_count: 9999999
+rc_invites:
+  per_room:
+    per_second: 9999999
+    burst_count: 9999999
+  per_sender:
+    per_second: 9999999
+    burst_count: 9999999
+  per_user:
+    per_second: 9999999
+    burst_count: 9999999
+rc_3pid_validation:
+  per_second: 9999999
+  burst_count: 9999999
+rc_event_creation:
+  per_second: 9999999
+  burst_count: 9999999
+
+report_stats: false
+suppress_key_server_warning: true
