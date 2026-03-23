@@ -1,0 +1,9 @@
+*.signing.key
+*.key
+*.crt
+homeserver.db
+homeserver.db-shm
+homeserver.db-wal
+media_store/
+!dummy.crt
+!dummy.key

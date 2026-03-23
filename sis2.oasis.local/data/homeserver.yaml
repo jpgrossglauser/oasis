@@ -1,0 +1,94 @@
+server_name: "sis2.oasis.local"
+pid_file: data/homeserver.pid
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+  - port: 8448
+    tls: false
+    type: http
+    resources:
+      - names: [federation]
+        compress: false           
+database:
+  name: sqlite3
+  args:
+    database: data/homeserver.db
+media_store_path: data/media_store
+signing_key_path: "data/sis2.signing.key"
+report_stats: false
+registration_shared_secret: "test"
+federation_verify_certificates: false
+federation_certificate_verification_whitelist:
+   - 'sis1.oasis.local'
+   - 'sis2.oasis.local'
+   - 'sis3.oasis.local'
+trusted_key_servers:
+  - server_name: "sis2.oasis.local"
+    key_download_url: "http://sis2.oasis.local:8448/_matrix/key/v2"
+    accept_keys_insecurely: true
+
+suppress_key_server_warning: true
+
+ip_range_whitelist:
+   - '172.18.0.0/24'
+
+enable_registration: true
+enable_registration_without_verification: true
+
+rate_limiter:
+  user_max_requests_per_second: 10000
+  max_requests_per_ip: 10000
+
+rc_message:
+  per_second: 10000
+  burst_count: 10000
+
+rc_registration:
+  per_second: 10000
+  burst_count: 10000
+
+rc_login:
+  address:
+    per_second: 10000
+    burst_count: 10000
+  account:
+    per_second: 10000
+    burst_count: 10000
+  failed_attempts:
+    per_second: 10000
+    burst_count: 10000
+
+rc_joins:
+  local:
+    per_second: 10000
+    burst_count: 10000
+  remote:
+    per_second: 10000
+    burst_count: 10000
+
+rc_admin_redaction:
+  per_second: 10000
+  burst_count: 10000
+
+rc_rooms:
+  per_user:
+    per_second: 10000
+    burst_count: 10000
+  per_sender:
+    per_second: 10000
+    burst_count: 10000
+  per_room:
+    per_second: 10000
+    burst_count: 10000
+  state_event:
+    per_user:
+      per_second: 10000
+      burst_count: 10000
+    per_room:
+      per_second: 10000
+      burst_count: 10000

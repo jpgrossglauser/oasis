@@ -1,0 +1,6 @@
+rich==13.6.0
+matrix-nio==0.24.0
+python-dotenv==1.0.1
+requests==2.32.3
+aioconsole==0.7.1
+
